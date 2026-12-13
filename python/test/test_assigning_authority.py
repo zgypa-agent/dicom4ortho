@@ -91,7 +91,10 @@ class TestAssigningAuthority(unittest.TestCase):
         self.dataset.file_meta = FileMetaDataset()
         self.dataset.file_meta.TransferSyntaxUID = ExplicitVRLittleEndian
         buffer = io.BytesIO()
-        dcmwrite(buffer, self.dataset, enforce_file_format=True)
+        # write_like_original=False supports both pydicom 2.x and 3.x.
+        self.dataset.is_little_endian = True
+        self.dataset.is_implicit_VR = False
+        dcmwrite(buffer, self.dataset, write_like_original=False)
         buffer.seek(0)
         restored = dcmread(buffer)
         self.assertEqual(restored.IssuerOfPatientIDQualifiersSequence,
