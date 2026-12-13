@@ -23,6 +23,13 @@ class TestAssigningAuthority(unittest.TestCase):
         set_patient_id_assigning_authority(
             self.dataset, label, self.root if root is None else root, instance)
 
+    def test_public_helper_uses_existing_utils_module(self):
+        """Independent dataset utilities share the existing utility module."""
+        from dicom4ortho import utils
+
+        self.assertIs(utils.set_patient_id_assigning_authority,
+                      set_patient_id_assigning_authority)
+
     def test_complete_identity_and_replacement(self):
         self.dataset.IssuerOfPatientIDQualifiersSequence = [Dataset(), Dataset()]
         for instance in (123, "123", "000123"):
